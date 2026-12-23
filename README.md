@@ -16,7 +16,8 @@ please keep these on external resources and link here.
 If the deployment scheme relies on the site build done on GitHub (in the GitHub Pages context),
 this method allows to harvest the site and plant it elswhere e.g. on a production web server:
 
-bash```wget -r -p -k -E -np -nH --cut-dirs=1 -P star-copy  https://buddhasystem.github.io/star.github.io/
+```
+wget -r -p -k -E -np -nH --cut-dirs=1 -P star-copy  https://buddhasystem.github.io/star.github.io/
 ```
 
 "star-copy" is just an ad hoc name of the local folder to keep the content, which is currently only 5MB.
