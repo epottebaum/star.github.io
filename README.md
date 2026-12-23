@@ -1,16 +1,33 @@
-# STAR experiment website
+# The STAR experiment website
 
-Static Jekyll site replacing the legacy PHP site at www.star.bnl.gov. The structure follows the EICUG site (eicug.github.io): Bootstrap 5, a fixed left sidebar, Markdown pages.
+This static Jekyll-based site if replacing the legacy PHP site at www.star.bnl.gov. Features:
+ * Bootstrap 5
+ * Fixed left sidebar
+ * Links to the Drupal site (`drupal.star.bnl.gov`) are kept as external links.
+ * Phonebook: the sidebar links to https://phonebook.sdcc.bnl.gov/star/client/ and `/collaboration/phonebook/` redirects there.
 
-## Run it locally
+_Please note that we aim to keep an absolute minimum of content in this repository, for
+scaling and easte of maintenance reasons._ If you need to add documents, parge graphics etc
+please keep these on external resources and link here.
 
-```bash
-bundle config set --local path vendor/bundle   # once
-bundle install
-bundle exec jekyll serve --livereload          # http://127.0.0.1:4000
+
+## Harvesting the content
+
+If the deployment scheme relies on the site build done on GitHub (in the GitHub Pages context),
+this method allows to harvest the site and plant it elswhere e.g. on a production web server:
+
+bash```wget -r -p -k -E -np -nH --cut-dirs=1 -P star-copy  https://buddhasystem.github.io/star.github.io/
 ```
 
-## How it is organised
+"star-copy" is just an ad hoc name of the local folder to keep the content, which is currently only 5MB.
+So this can be the thing on the target node in OpenShift to sync with. For testing on Windows, one might add
+"--restrict-file-names=windows" but for Linux that's immaterial.
+
+
+## For experts
+
+
+### Organisation of the site
 
 | Path | Purpose |
 |---|---|
@@ -20,10 +37,12 @@ bundle exec jekyll serve --livereload          # http://127.0.0.1:4000
 | `_data/related_sites.yml` | BNL/RHIC/DOE links at the bottom of the sidebar. |
 | `_posts/` | News items, `YYYY-MM-DD-title.md`. |
 | `_layouts/default.html`, `_includes/` | Page template, sidebar, `stub.html` marker. |
-| `assets/themes/<theme>/custom.css` | Colours (variables `--star-accent`, `--star-accent-dark`) and content styles. The theme is chosen by `css_theme` in `_config.yml` (`default` = red, `alt` = BNL cerulean/teal). |
+| `assets/themes/<theme>/custom.css` | Colors (variables `--star-accent`, `--star-accent-dark`) and content styles. The theme is chosen by `css_theme` in `_config.yml` (`default` = red, `alt` = BNL cerulean/teal). |
 | `<section>/<page>/index.md` | One Markdown page per URL. |
 
-## Migrating a page
+
+
+### Migrating a page
 
 1. Find the stub: `grep -rl "include stub.html" --include=*.md .` lists everything still to do.
 2. Replace the `{% include stub.html ... %}` line with the real content (Markdown or HTML). Copy images to `assets/images/` and link with `{{ '/assets/images/x.png' | relative_url }}`.
@@ -32,9 +51,3 @@ bundle exec jekyll serve --livereload          # http://127.0.0.1:4000
 5. Check it in the local server, then commit.
 
 New page = new folder with `index.md` + one line in `_data/navigation.yml`.
-
-## Conventions
-
-- Phonebook search is gone. The sidebar links to https://phonebook.sdcc.bnl.gov/star/client/ and `/collaboration/phonebook/` redirects there.
-- Links to the Drupal site (`drupal.star.bnl.gov`) are kept as external links.
-- All internal links use `relative_url`, so changing `url`/`baseurl` in `_config.yml` is all that is needed to move the site.
